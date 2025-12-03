@@ -152,7 +152,10 @@ class AISuggestionWidget extends StatelessWidget {
             Text(
               'Generating suggestions...',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+                    color: Theme.of(context)
+                        .colorScheme
+                        .onSurface
+                        .withValues(alpha: 0.6),
                   ),
             ),
           ],
@@ -162,7 +165,8 @@ class AISuggestionWidget extends StatelessWidget {
   }
 
   /// Builds the error state widget.
-  Widget _buildError(BuildContext context, String error, {required bool showRetry}) {
+  Widget _buildError(BuildContext context, String error,
+      {required bool showRetry}) {
     if (errorWidget != null) {
       return errorWidget!;
     }
@@ -214,7 +218,10 @@ class AISuggestionWidget extends StatelessWidget {
         child: Text(
           'No suggestions available',
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+                color: Theme.of(context)
+                    .colorScheme
+                    .onSurface
+                    .withValues(alpha: 0.6),
               ),
         ),
       ),

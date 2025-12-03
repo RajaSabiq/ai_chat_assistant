@@ -37,7 +37,7 @@ class _CustomizationExampleState extends State<CustomizationExample> {
               ],
             ),
           ),
-          
+
           // Content
           Expanded(
             child: _buildTabContent(),
@@ -102,7 +102,7 @@ class _CustomizationExampleState extends State<CustomizationExample> {
             style: TextStyle(color: Colors.grey),
           ),
           const SizedBox(height: 24),
-          
+
           // Default suggestion widget
           const Text('AISuggestionWidget (default):'),
           const SizedBox(height: 8),
@@ -120,9 +120,9 @@ class _CustomizationExampleState extends State<CustomizationExample> {
               },
             ),
           ),
-          
+
           const SizedBox(height: 24),
-          
+
           // Default text input widget
           const Text('AITextInputWidget (default):'),
           const SizedBox(height: 8),
@@ -154,7 +154,7 @@ class _CustomizationExampleState extends State<CustomizationExample> {
             style: TextStyle(color: Colors.grey),
           ),
           const SizedBox(height: 24),
-          
+
           // Custom styled suggestion widget
           const Text('AISuggestionWidget (custom style):'),
           const SizedBox(height: 8),
@@ -183,9 +183,9 @@ class _CustomizationExampleState extends State<CustomizationExample> {
               ),
             ),
           ),
-          
+
           const SizedBox(height: 24),
-          
+
           // Custom styled text input widget
           const Text('AITextInputWidget (custom style):'),
           const SizedBox(height: 8),
@@ -254,7 +254,7 @@ class _CustomizationExampleState extends State<CustomizationExample> {
             style: TextStyle(color: Colors.grey),
           ),
           const SizedBox(height: 24),
-          
+
           // Custom builder suggestion widget
           const Text('AISuggestionWidget (custom builder):'),
           const SizedBox(height: 8),
@@ -315,9 +315,9 @@ class _CustomizationExampleState extends State<CustomizationExample> {
               },
             ),
           ),
-          
+
           const SizedBox(height: 24),
-          
+
           // Custom loading widget
           const Text('Custom loading and error widgets:'),
           const SizedBox(height: 8),

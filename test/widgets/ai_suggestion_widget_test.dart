@@ -24,7 +24,7 @@ void main() {
     });
 
     testWidgets('should show empty state when no suggestions', (tester) async {
-      final mockApiKey = 'test-api-key-1234567890123456789012345678';
+      const mockApiKey = 'test-api-key-1234567890123456789012345678';
 
       try {
         await AIChatAssistant.initialize(
@@ -52,7 +52,7 @@ void main() {
     });
 
     testWidgets('should apply custom style', (tester) async {
-      final mockApiKey = 'test-api-key-1234567890123456789012345678';
+      const mockApiKey = 'test-api-key-1234567890123456789012345678';
 
       try {
         await AIChatAssistant.initialize(
@@ -88,7 +88,7 @@ void main() {
     });
 
     testWidgets('should use custom loading widget', (tester) async {
-      final mockApiKey = 'test-api-key-1234567890123456789012345678';
+      const mockApiKey = 'test-api-key-1234567890123456789012345678';
 
       try {
         await AIChatAssistant.initialize(
@@ -120,7 +120,7 @@ void main() {
     });
 
     testWidgets('should have accessibility labels', (tester) async {
-      final mockApiKey = 'test-api-key-1234567890123456789012345678';
+      const mockApiKey = 'test-api-key-1234567890123456789012345678';
 
       try {
         await AIChatAssistant.initialize(
@@ -149,7 +149,7 @@ void main() {
     });
 
     testWidgets('should use custom suggestion builder', (tester) async {
-      final mockApiKey = 'test-api-key-1234567890123456789012345678';
+      const mockApiKey = 'test-api-key-1234567890123456789012345678';
 
       try {
         await AIChatAssistant.initialize(

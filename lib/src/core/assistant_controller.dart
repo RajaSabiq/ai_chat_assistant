@@ -210,9 +210,11 @@ class AssistantController extends ChangeNotifier {
       developer.log(
         'Failed to initialize AssistantController',
         name: 'ai_chat_assistant.AssistantController',
-        error: e is AssistantInitializationException ? e.message : 'Initialization failed',
+        error: e is AssistantInitializationException
+            ? e.message
+            : 'Initialization failed',
       );
-      
+
       if (e is AssistantInitializationException) {
         rethrow;
       }
@@ -355,10 +357,10 @@ class AssistantController extends ChangeNotifier {
     } catch (e) {
       // Handle service errors gracefully
       _isLoading = false;
-      
+
       // Set error message (user-friendly, no sensitive data)
-      final errorMessage = e is AssistantServiceException 
-          ? e.message 
+      final errorMessage = e is AssistantServiceException
+          ? e.message
           : 'Failed to generate suggestions: $e';
       _error = errorMessage;
 
@@ -366,7 +368,9 @@ class AssistantController extends ChangeNotifier {
       developer.log(
         'Suggestion generation failed, using fallback suggestions',
         name: 'ai_chat_assistant.AssistantController',
-        error: e is AssistantServiceException ? e.message : e.runtimeType.toString(),
+        error: e is AssistantServiceException
+            ? e.message
+            : e.runtimeType.toString(),
       );
 
       // Provide fallback suggestions

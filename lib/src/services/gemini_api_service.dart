@@ -49,7 +49,7 @@ class GeminiAPIService implements AIService {
   GeminiAPIService(String apiKey) {
     // Validate API key format before storing
     _validateApiKey(apiKey);
-    
+
     // Store API key securely (in memory only)
     _apiKey = apiKey;
   }
@@ -124,9 +124,9 @@ class GeminiAPIService implements AIService {
       // Initialize the Gemini model with gemini-1.5-flash-latest
       // Alternative models you can try if this doesn't work:
       // - 'gemini-1.5-flash-8b-latest'
-      // - 'gemini-1.5-pro-latest' 
+      // - 'gemini-1.5-pro-latest'
       // - 'gemini-pro' (older but stable)
-      // SECURITY: 
+      // SECURITY:
       // - API key is passed directly to the model, never logged
       // - All API calls use HTTPS by default (enforced by google_generative_ai package)
       // - SSL/TLS certificates are validated automatically by the Dart HTTP client
@@ -177,7 +177,8 @@ class GeminiAPIService implements AIService {
     }
 
     // Generate new suggestions with retry logic
-    final suggestions = await _generateWithRetry(history, lastMessage, clampedMax);
+    final suggestions =
+        await _generateWithRetry(history, lastMessage, clampedMax);
 
     // Store in cache
     _cache[cacheKey] = _CacheEntry(
@@ -201,18 +202,18 @@ class GeminiAPIService implements AIService {
     int maxSuggestions,
   ) {
     final buffer = StringBuffer();
-    
+
     // Include history messages
     for (final message in history) {
       buffer.write('${message.author}:${message.text}|');
     }
-    
+
     // Include last message
     buffer.write('${lastMessage.author}:${lastMessage.text}|');
-    
+
     // Include max suggestions
     buffer.write('max:$maxSuggestions');
-    
+
     return buffer.toString();
   }
 
@@ -247,8 +248,7 @@ class GeminiAPIService implements AIService {
 
         // Generate content with timeout
         final response = await _model!
-            .generateContent([Content.text(prompt)])
-            .timeout(timeoutDuration);
+            .generateContent([Content.text(prompt)]).timeout(timeoutDuration);
 
         // Parse the response
         final suggestions = _parseResponse(response, maxSuggestions);
@@ -304,7 +304,7 @@ class GeminiAPIService implements AIService {
       // If this wasn't the last attempt, wait before retrying
       if (attempt < maxRetries - 1) {
         // Use longer backoff for rate limit errors
-        if (lastException is AssistantServiceException && 
+        if (lastException is AssistantServiceException &&
             _isRateLimitError(lastException)) {
           await Future.delayed(Duration(seconds: 3 * (attempt + 1)));
         } else {
@@ -319,7 +319,7 @@ class GeminiAPIService implements AIService {
       name: 'ai_chat_assistant.GeminiAPIService',
       error: 'Suggestion generation failed after retries',
     );
-    
+
     // Note: Fallback suggestions from FallbackSuggestions.get() should be
     // provided by the controller layer when catching this exception
     throw lastException!;
@@ -385,13 +385,13 @@ class GeminiAPIService implements AIService {
     final buffer = StringBuffer();
 
     // Concise task description
-    buffer.write('Generate $maxSuggestions brief reply suggestions for a customer service agent.\n\n');
+    buffer.write(
+        'Generate $maxSuggestions brief reply suggestions for a customer service agent.\n\n');
 
     // Include only recent history for efficiency (last 10 messages)
     // This reduces token usage while maintaining context
-    final recentHistory = history.length > 10 
-        ? history.sublist(history.length - 10) 
-        : history;
+    final recentHistory =
+        history.length > 10 ? history.sublist(history.length - 10) : history;
 
     buffer.write('Recent conversation:\n');
     for (final message in recentHistory) {
@@ -404,7 +404,8 @@ class GeminiAPIService implements AIService {
     }
 
     // Concise output format instructions
-    buffer.write('\nReturn $maxSuggestions helpful, concise replies (1-2 sentences each), one per line, no numbering.');
+    buffer.write(
+        '\nReturn $maxSuggestions helpful, concise replies (1-2 sentences each), one per line, no numbering.');
 
     return buffer.toString();
   }
@@ -449,11 +450,11 @@ class GeminiAPIService implements AIService {
     // SECURITY: Clear API key from memory
     // This helps prevent the key from lingering in memory after disposal
     _apiKey = null;
-    
+
     _model = null;
     _isInitialized = false;
     _cache.clear();
-    
+
     developer.log(
       'Gemini API service disposed, API key cleared from memory',
       name: 'ai_chat_assistant.GeminiAPIService',
@@ -485,6 +486,7 @@ class _CacheEntry {
 
   /// Checks if this cache entry has expired (older than 5 minutes).
   bool get isExpired {
-    return DateTime.now().difference(timestamp) > GeminiAPIService._cacheExpiration;
+    return DateTime.now().difference(timestamp) >
+        GeminiAPIService._cacheExpiration;
   }
 }

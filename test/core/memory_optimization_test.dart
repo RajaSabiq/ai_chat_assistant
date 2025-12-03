@@ -12,7 +12,7 @@ void main() {
   group('Memory Optimization Tests', () {
     test('History limiting - should keep only last 100 messages', () async {
       final controller = AssistantController();
-      
+
       // Initialize with a valid API key (won't actually be used in this test)
       await controller.initialize(
         apiKey: 'test-api-key-1234567890123456789012345',
@@ -42,7 +42,7 @@ void main() {
 
     test('History limiting - initialization with > 100 messages', () async {
       final controller = AssistantController();
-      
+
       // Create 150 initial messages
       final initialMessages = List.generate(
         150,
@@ -71,7 +71,7 @@ void main() {
 
     test('Memory cleanup - dispose clears all state', () async {
       final controller = AssistantController();
-      
+
       // Initialize with some messages
       await controller.initialize(
         apiKey: 'test-api-key-1234567890123456789012345',
@@ -104,19 +104,21 @@ void main() {
       // This test verifies that the cache cleanup mechanism exists
       // The actual cache cleanup is tested through the service's internal behavior
       // We verify it doesn't grow unbounded by checking the implementation
-      
+
       // The GeminiAPIService has:
       // 1. _cleanExpiredCache() method that removes expired entries
       // 2. Cache expiration of 5 minutes
       // 3. Automatic cleanup after each generation
-      
+
       // This ensures memory doesn't grow unbounded with cached suggestions
-      expect(true, isTrue); // Placeholder - implementation verified in code review
+      expect(
+          true, isTrue); // Placeholder - implementation verified in code review
     });
 
-    test('State management optimization - prevents duplicate requests', () async {
+    test('State management optimization - prevents duplicate requests',
+        () async {
       final controller = AssistantController();
-      
+
       await controller.initialize(
         apiKey: 'test-api-key-1234567890123456789012345',
         initialHistory: [
@@ -127,7 +129,7 @@ void main() {
 
       // Start a generation (will fail due to invalid API key, but that's ok)
       final future1 = controller.generateSuggestions();
-      
+
       // Try to start another generation while first is in progress
       final future2 = controller.generateSuggestions();
 
@@ -136,13 +138,13 @@ void main() {
 
       // The second call should have returned immediately without making a new request
       // This is verified by the implementation checking _isLoading
-      
+
       controller.dispose();
     });
 
     test('Debouncing optimization - prevents excessive API calls', () async {
       final controller = AssistantController();
-      
+
       await controller.initialize(
         apiKey: 'test-api-key-1234567890123456789012345',
         initialHistory: [],
@@ -162,7 +164,7 @@ void main() {
       // The debouncing should have prevented 5 separate API calls
       // Only one call should have been made after the debounce period
       // This is verified by the implementation using _debouncedGenerateSuggestions
-      
+
       controller.dispose();
     });
   });

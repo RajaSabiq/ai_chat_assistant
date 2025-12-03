@@ -139,7 +139,7 @@ class AIChatAssistant {
 
     // Create and initialize controller
     final controller = AssistantController();
-    
+
     try {
       await controller.initialize(
         apiKey: apiKey,

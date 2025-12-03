@@ -1,10 +1,10 @@
 name: ai_chat_assistant
 description: A lightweight, plug-and-play Flutter library that provides AI-powered chat assistance with automatic platform detection and intelligent service selection.
 version: 0.1.0
-homepage: https://github.com/yourusername/ai_chat_assistant
-repository: https://github.com/yourusername/ai_chat_assistant
-issue_tracker: https://github.com/yourusername/ai_chat_assistant/issues
-documentation: https://github.com/yourusername/ai_chat_assistant#readme
+homepage: https://github.com/RajaSabiq/ai_chat_assistant.git
+repository: https://github.com/RajaSabiq/ai_chat_assistant.git
+issue_tracker: https://github.com/RajaSabiq/ai_chat_assistant.git/issues
+documentation: https://github.com/RajaSabiq/ai_chat_assistant.git#readme
 
 environment:
   sdk: '>=3.0.0 <4.0.0'

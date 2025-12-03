@@ -148,7 +148,8 @@ void main() {
     group('containsScriptInjectionPatterns', () {
       test('detects script injection patterns', () {
         expect(
-          InputSanitizer.containsScriptInjectionPatterns('<script>alert("XSS")</script>'),
+          InputSanitizer.containsScriptInjectionPatterns(
+              '<script>alert("XSS")</script>'),
           isTrue,
         );
         expect(
@@ -156,7 +157,8 @@ void main() {
           isTrue,
         );
         expect(
-          InputSanitizer.containsScriptInjectionPatterns('<iframe src="evil.com"></iframe>'),
+          InputSanitizer.containsScriptInjectionPatterns(
+              '<iframe src="evil.com"></iframe>'),
           isTrue,
         );
       });

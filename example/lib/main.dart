@@ -8,14 +8,14 @@ import 'simple_test.dart'; // Import simple test
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
   // Load environment variables
   try {
     await dotenv.load(fileName: '.env');
   } catch (e) {
     debugPrint('Warning: Could not load .env file: $e');
   }
-  
+
   // Run simple test instead
   runApp(const SimpleTestApp());
 }
@@ -57,7 +57,8 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
       timestamp: DateTime.now().subtract(const Duration(minutes: 5)),
     ),
     ChatMessage(
-      text: 'Hi there! I\'d be happy to help you with your order. Could you please provide your order number?',
+      text:
+          'Hi there! I\'d be happy to help you with your order. Could you please provide your order number?',
       author: 'agent',
       timestamp: DateTime.now().subtract(const Duration(minutes: 4)),
     ),
@@ -78,7 +79,7 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
     try {
       // Get API key from environment or use a placeholder
       final apiKey = dotenv.env['GEMINI_API_KEY'] ?? '';
-      
+
       if (apiKey.isEmpty || apiKey == 'your_api_key_here') {
         setState(() {
           _initError = 'Please set GEMINI_API_KEY in .env file';
@@ -104,9 +105,10 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
           }
         },
       );
-      
+
       print('🎯 AI Chat Assistant initialized successfully'); // Debug log
-      print('🎯 Sample history has ${_sampleHistory.length} messages'); // Debug log
+      print(
+          '🎯 Sample history has ${_sampleHistory.length} messages'); // Debug log
 
       setState(() {
         _isInitialized = true;
@@ -282,9 +284,10 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
             itemBuilder: (context, index) {
               final message = _messages[index];
               final isAgent = message.author == 'agent';
-              
+
               return Align(
-                alignment: isAgent ? Alignment.centerRight : Alignment.centerLeft,
+                alignment:
+                    isAgent ? Alignment.centerRight : Alignment.centerLeft,
                 child: Container(
                   margin: const EdgeInsets.only(bottom: 12),
                   padding: const EdgeInsets.symmetric(
@@ -295,9 +298,7 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
                     maxWidth: MediaQuery.of(context).size.width * 0.7,
                   ),
                   decoration: BoxDecoration(
-                    color: isAgent
-                        ? Colors.blue[100]
-                        : Colors.grey[300],
+                    color: isAgent ? Colors.blue[100] : Colors.grey[300],
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Column(
@@ -323,7 +324,7 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
             },
           ),
         ),
-        
+
         // AI Suggestions
         Container(
           padding: const EdgeInsets.all(8),
@@ -340,8 +341,10 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
                 onPressed: () async {
                   print('🎯 Manual suggestion generation triggered');
                   try {
-                    final suggestions = await AIChatAssistant.generateSuggestions();
-                    print('🎯 Generated ${suggestions.length} suggestions: $suggestions');
+                    final suggestions =
+                        await AIChatAssistant.generateSuggestions();
+                    print(
+                        '🎯 Generated ${suggestions.length} suggestions: $suggestions');
                   } catch (e) {
                     print('🔥 Manual generation error: $e');
                   }
@@ -356,7 +359,7 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
             ],
           ),
         ),
-        
+
         // Text Input
         Container(
           padding: const EdgeInsets.all(8),

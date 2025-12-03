@@ -15,13 +15,14 @@ class _BasicUsageExampleState extends State<BasicUsageExample> {
 
   void _log(String message) {
     setState(() {
-      _logs.add('${DateTime.now().toIso8601String().substring(11, 19)}: $message');
+      _logs.add(
+          '${DateTime.now().toIso8601String().substring(11, 19)}: $message');
     });
   }
 
   Future<void> _demonstrateInitialization() async {
     _log('Starting initialization...');
-    
+
     try {
       // Example: Initialize with API key and sample history
       await AIChatAssistant.initialize(
@@ -33,7 +34,7 @@ class _BasicUsageExampleState extends State<BasicUsageExample> {
         autoGenerateSuggestions: true,
         onError: (error) => _log('Error callback: $error'),
       );
-      
+
       _log('✓ Initialization successful');
       setState(() {
         _isInitialized = true;
@@ -50,7 +51,7 @@ class _BasicUsageExampleState extends State<BasicUsageExample> {
     }
 
     _log('Adding a new message...');
-    
+
     try {
       // Example: Add a message to history
       await AIChatAssistant.addMessage(
@@ -59,9 +60,9 @@ class _BasicUsageExampleState extends State<BasicUsageExample> {
           author: 'customer',
         ),
       );
-      
+
       _log('✓ Message added successfully');
-      
+
       // Show current history size
       final history = AIChatAssistant.getHistory();
       _log('  Current history size: ${history.length} messages');
@@ -77,11 +78,11 @@ class _BasicUsageExampleState extends State<BasicUsageExample> {
     }
 
     _log('Generating suggestions...');
-    
+
     try {
       // Example: Manually generate suggestions
       final suggestions = await AIChatAssistant.generateSuggestions();
-      
+
       _log('✓ Generated ${suggestions.length} suggestions:');
       for (int i = 0; i < suggestions.length; i++) {
         _log('  ${i + 1}. ${suggestions[i]}');
@@ -98,11 +99,11 @@ class _BasicUsageExampleState extends State<BasicUsageExample> {
     }
 
     _log('Retrieving message history...');
-    
+
     try {
       // Example: Get current history
       final history = AIChatAssistant.getHistory();
-      
+
       _log('✓ Retrieved ${history.length} messages:');
       for (final message in history) {
         _log('  [${message.author}]: ${message.text}');
@@ -114,10 +115,10 @@ class _BasicUsageExampleState extends State<BasicUsageExample> {
 
   void _demonstrateDispose() {
     _log('Disposing library...');
-    
+
     // Example: Clean up resources
     AIChatAssistant.dispose();
-    
+
     _log('✓ Library disposed');
     setState(() {
       _isInitialized = false;
@@ -163,7 +164,8 @@ class _BasicUsageExampleState extends State<BasicUsageExample> {
                   label: const Text('Add Message'),
                 ),
                 ElevatedButton.icon(
-                  onPressed: _isInitialized ? _demonstrateGenerateSuggestions : null,
+                  onPressed:
+                      _isInitialized ? _demonstrateGenerateSuggestions : null,
                   icon: const Icon(Icons.lightbulb),
                   label: const Text('Generate'),
                 ),
@@ -183,9 +185,9 @@ class _BasicUsageExampleState extends State<BasicUsageExample> {
               ],
             ),
           ),
-          
+
           const Divider(),
-          
+
           // Log output
           Expanded(
             child: Container(

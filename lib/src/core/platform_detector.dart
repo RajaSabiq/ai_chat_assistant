@@ -61,13 +61,14 @@ class PlatformDetector {
       // Android 14+ may support Gemini Nano
       if (androidVersion >= 14) {
         _log('Android version >= 14 - Checking Gemini Nano availability');
-        
+
         // Check if Gemini Nano is available
         final isNanoAvailable = await isGeminiNanoAvailable();
-        
+
         if (isNanoAvailable) {
-          _log('Gemini Nano is available - Attempting to use Gemini Nano Service');
-          
+          _log(
+              'Gemini Nano is available - Attempting to use Gemini Nano Service');
+
           try {
             final service = GeminiNanoService();
             await service.initialize();
@@ -93,7 +94,8 @@ class PlatformDetector {
     }
 
     // Unsupported platform - default to Gemini API
-    _log('Unsupported platform: ${Platform.operatingSystem} - Defaulting to Gemini API Service');
+    _log(
+        'Unsupported platform: ${Platform.operatingSystem} - Defaulting to Gemini API Service');
     final service = GeminiAPIService(apiKey);
     await service.initialize();
     return service;
@@ -123,7 +125,7 @@ class PlatformDetector {
       // Parse Android version from Platform.operatingSystemVersion
       // Format is typically: "Linux 5.10.x #1 SMP PREEMPT ... Android 14"
       final versionString = Platform.operatingSystemVersion;
-      
+
       // Look for "Android X" pattern
       final androidMatch = RegExp(r'Android (\d+)').firstMatch(versionString);
       if (androidMatch != null) {

@@ -12,7 +12,8 @@ void main() {
       expect(AIChatAssistant.isInitialized, false);
     });
 
-    test('should throw StateError when using methods before initialization', () {
+    test('should throw StateError when using methods before initialization',
+        () {
       expect(
         () => AIChatAssistant.getHistory(),
         throwsStateError,
@@ -41,7 +42,7 @@ void main() {
     test('should throw StateError when initializing twice', () async {
       // Note: This test uses a mock API key format
       // In real usage, you need a valid Gemini API key
-      final mockApiKey = 'test-api-key-1234567890123456789012345678';
+      const mockApiKey = 'test-api-key-1234567890123456789012345678';
 
       // First initialization should work (though it may fail at service level)
       try {
@@ -64,7 +65,7 @@ void main() {
     });
 
     test('should allow reinitialization after dispose', () async {
-      final mockApiKey = 'test-api-key-1234567890123456789012345678';
+      const mockApiKey = 'test-api-key-1234567890123456789012345678';
 
       // First initialization
       try {

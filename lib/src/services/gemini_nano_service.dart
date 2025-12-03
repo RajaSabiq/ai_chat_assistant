@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:math';
 
 import '../models/chat_message.dart';
 import '../utils/exceptions.dart';
@@ -44,14 +43,14 @@ class GeminiNanoService implements AIService {
       // Parse Android version from Platform.operatingSystemVersion
       final versionString = Platform.operatingSystemVersion;
       final androidMatch = RegExp(r'Android (\d+)').firstMatch(versionString);
-      
+
       if (androidMatch != null) {
         final androidVersion = int.parse(androidMatch.group(1)!);
         // Return true for Android 14+ (simulating Gemini Nano availability)
         // In a real implementation, this would check if the actual model is available
         return androidVersion >= 14;
       }
-      
+
       return false;
     } catch (e) {
       return false;
@@ -91,11 +90,11 @@ class GeminiNanoService implements AIService {
 
     // Validate maxSuggestions is within bounds (2-5)
     final clampedMax = maxSuggestions.clamp(2, 5);
-    
+
     try {
       // Simulate on-device processing delay (faster than API)
       await Future.delayed(const Duration(milliseconds: 800));
-      
+
       // Generate contextual suggestions based on the conversation
       return _generateContextualSuggestions(history, lastMessage, clampedMax);
     } catch (e) {
@@ -107,7 +106,7 @@ class GeminiNanoService implements AIService {
   }
 
   /// Generates contextual suggestions based on conversation history.
-  /// 
+  ///
   /// This simulates on-device AI processing by analyzing the conversation
   /// context and generating appropriate responses.
   List<String> _generateContextualSuggestions(
@@ -117,7 +116,7 @@ class GeminiNanoService implements AIService {
   ) {
     final suggestions = <String>[];
     final messageText = lastMessage.text.toLowerCase();
-    
+
     // Analyze the last message and generate contextual responses
     if (messageText.contains('help') || messageText.contains('support')) {
       suggestions.addAll([
@@ -127,7 +126,8 @@ class GeminiNanoService implements AIService {
         "I'm here to support you.",
         "How can I best help you today?",
       ]);
-    } else if (messageText.contains('problem') || messageText.contains('issue')) {
+    } else if (messageText.contains('problem') ||
+        messageText.contains('issue')) {
       suggestions.addAll([
         "I understand you're having an issue. Let me help resolve it.",
         "Can you provide more details about the problem?",
@@ -135,7 +135,8 @@ class GeminiNanoService implements AIService {
         "Let's work together to fix this issue.",
         "What steps have you already tried?",
       ]);
-    } else if (messageText.contains('thank') || messageText.contains('thanks')) {
+    } else if (messageText.contains('thank') ||
+        messageText.contains('thanks')) {
       suggestions.addAll([
         "You're very welcome!",
         "Happy to help!",
@@ -143,7 +144,8 @@ class GeminiNanoService implements AIService {
         "Anytime! Is there anything else I can help with?",
         "My pleasure! Let me know if you need anything else.",
       ]);
-    } else if (messageText.contains('order') || messageText.contains('purchase')) {
+    } else if (messageText.contains('order') ||
+        messageText.contains('purchase')) {
       suggestions.addAll([
         "I can help you with your order. What's your order number?",
         "Let me look up your order details for you.",
@@ -151,7 +153,8 @@ class GeminiNanoService implements AIService {
         "Can you provide your order confirmation number?",
         "I'm here to help with any order-related questions.",
       ]);
-    } else if (messageText.contains('refund') || messageText.contains('return')) {
+    } else if (messageText.contains('refund') ||
+        messageText.contains('return')) {
       suggestions.addAll([
         "I can help you with the refund process.",
         "Let me check your return eligibility.",
@@ -179,7 +182,7 @@ class GeminiNanoService implements AIService {
         "I'm listening. How can I support you?",
       ]);
     }
-    
+
     // Shuffle and return the requested number of suggestions
     suggestions.shuffle();
     return suggestions.take(maxSuggestions).toList();
@@ -223,9 +226,11 @@ class GeminiNanoService implements AIService {
     buffer.writeln('- Generate exactly $maxSuggestions reply suggestions');
     buffer.writeln('- Each suggestion should be a complete, helpful response');
     buffer.writeln('- Keep suggestions concise (1-2 sentences each)');
-    buffer.writeln('- Make suggestions contextually relevant to the conversation');
+    buffer.writeln(
+        '- Make suggestions contextually relevant to the conversation');
     buffer.writeln('- Format: Return only the suggestions, one per line');
-    buffer.writeln('- Do not number the suggestions or add any other formatting');
+    buffer
+        .writeln('- Do not number the suggestions or add any other formatting');
 
     return buffer.toString();
   }

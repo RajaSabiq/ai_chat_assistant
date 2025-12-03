@@ -15,7 +15,8 @@ class _ErrorScenariosExampleState extends State<ErrorScenariosExample> {
 
   void _log(String message) {
     setState(() {
-      _logs.add('${DateTime.now().toIso8601String().substring(11, 19)}: $message');
+      _logs.add(
+          '${DateTime.now().toIso8601String().substring(11, 19)}: $message');
     });
   }
 
@@ -28,7 +29,7 @@ class _ErrorScenariosExampleState extends State<ErrorScenariosExample> {
   Future<void> _demonstrateInvalidApiKey() async {
     _log('Scenario: Invalid API Key');
     _log('Attempting to initialize with empty API key...');
-    
+
     try {
       await AIChatAssistant.initialize(
         apiKey: '',
@@ -46,7 +47,7 @@ class _ErrorScenariosExampleState extends State<ErrorScenariosExample> {
   Future<void> _demonstrateShortApiKey() async {
     _log('Scenario: API Key Too Short');
     _log('Attempting to initialize with short API key...');
-    
+
     try {
       await AIChatAssistant.initialize(
         apiKey: 'short',
@@ -64,7 +65,7 @@ class _ErrorScenariosExampleState extends State<ErrorScenariosExample> {
   Future<void> _demonstrateWhitespaceApiKey() async {
     _log('Scenario: API Key with Whitespace');
     _log('Attempting to initialize with whitespace in API key...');
-    
+
     try {
       await AIChatAssistant.initialize(
         apiKey: '  api-key-with-spaces  ',
@@ -82,7 +83,7 @@ class _ErrorScenariosExampleState extends State<ErrorScenariosExample> {
   Future<void> _demonstrateInvalidMessageHistory() async {
     _log('Scenario: Invalid Message in History');
     _log('Attempting to initialize with empty message text...');
-    
+
     try {
       await AIChatAssistant.initialize(
         apiKey: 'valid-api-key-for-testing-purposes',
@@ -103,12 +104,13 @@ class _ErrorScenariosExampleState extends State<ErrorScenariosExample> {
   Future<void> _demonstrateEmptyAuthor() async {
     _log('Scenario: Empty Author in Message');
     _log('Attempting to initialize with empty author...');
-    
+
     try {
       await AIChatAssistant.initialize(
         apiKey: 'valid-api-key-for-testing-purposes',
         initialHistory: [
-          ChatMessage(text: 'Message text', author: ''), // Invalid: empty author
+          ChatMessage(
+              text: 'Message text', author: ''), // Invalid: empty author
         ],
       );
       _log('✗ Unexpected: Initialization succeeded');
@@ -122,7 +124,7 @@ class _ErrorScenariosExampleState extends State<ErrorScenariosExample> {
 
   Future<void> _demonstrateDoubleInitialization() async {
     _log('Scenario: Double Initialization');
-    
+
     try {
       _log('First initialization...');
       await AIChatAssistant.initialize(
@@ -133,7 +135,7 @@ class _ErrorScenariosExampleState extends State<ErrorScenariosExample> {
       setState(() {
         _isInitialized = true;
       });
-      
+
       _log('Attempting second initialization without dispose...');
       await AIChatAssistant.initialize(
         apiKey: 'another-api-key',
@@ -150,13 +152,13 @@ class _ErrorScenariosExampleState extends State<ErrorScenariosExample> {
 
   Future<void> _demonstrateUninitializedUsage() async {
     _log('Scenario: Using Library Before Initialization');
-    
+
     // Ensure library is not initialized
     AIChatAssistant.dispose();
     setState(() {
       _isInitialized = false;
     });
-    
+
     _log('Attempting to add message without initialization...');
     try {
       await AIChatAssistant.addMessage(
@@ -174,13 +176,13 @@ class _ErrorScenariosExampleState extends State<ErrorScenariosExample> {
   Future<void> _demonstrateErrorCallback() async {
     _log('Scenario: Error Callback Invocation');
     _log('Initializing with error callback...');
-    
+
     // Clean up first
     AIChatAssistant.dispose();
     setState(() {
       _isInitialized = false;
     });
-    
+
     try {
       await AIChatAssistant.initialize(
         apiKey: 'valid-api-key-for-testing-purposes',
@@ -190,7 +192,7 @@ class _ErrorScenariosExampleState extends State<ErrorScenariosExample> {
           _log('  $error');
         },
       );
-      
+
       _log('✓ Initialization with error callback succeeded');
       _log('Note: Error callback will be invoked when AI service fails');
       setState(() {
@@ -267,79 +269,67 @@ class _ErrorScenariosExampleState extends State<ErrorScenariosExample> {
                   style: TextStyle(color: Colors.grey),
                 ),
                 const SizedBox(height: 16),
-                
                 _buildScenarioCard(
                   'Invalid API Key',
                   'Empty API key validation',
                   Icons.key_off,
                   _demonstrateInvalidApiKey,
                 ),
-                
                 _buildScenarioCard(
                   'Short API Key',
                   'API key length validation',
                   Icons.short_text,
                   _demonstrateShortApiKey,
                 ),
-                
                 _buildScenarioCard(
                   'Whitespace in API Key',
                   'API key format validation',
                   Icons.space_bar,
                   _demonstrateWhitespaceApiKey,
                 ),
-                
                 _buildScenarioCard(
                   'Invalid Message History',
                   'Empty message text validation',
                   Icons.message_outlined,
                   _demonstrateInvalidMessageHistory,
                 ),
-                
                 _buildScenarioCard(
                   'Empty Author',
                   'Message author validation',
                   Icons.person_off,
                   _demonstrateEmptyAuthor,
                 ),
-                
                 _buildScenarioCard(
                   'Double Initialization',
                   'Prevent multiple initialization',
                   Icons.warning,
                   _demonstrateDoubleInitialization,
                 ),
-                
                 _buildScenarioCard(
                   'Uninitialized Usage',
                   'Using library before init',
                   Icons.block,
                   _demonstrateUninitializedUsage,
                 ),
-                
                 _buildScenarioCard(
                   'Error Callback',
                   'Custom error handling',
                   Icons.error_outline,
                   _demonstrateErrorCallback,
                 ),
-                
                 _buildScenarioCard(
                   'Fallback Suggestions',
                   'Default suggestions on failure',
                   Icons.backup,
                   _demonstrateFallbackSuggestions,
                 ),
-                
                 _buildScenarioCard(
                   'Retry Logic',
                   'Exponential backoff strategy',
                   Icons.refresh,
                   _demonstrateRetryLogic,
                 ),
-                
                 const SizedBox(height: 16),
-                
                 ElevatedButton.icon(
                   onPressed: _isInitialized ? _cleanupAndReset : null,
                   icon: const Icon(Icons.cleaning_services),
@@ -352,9 +342,9 @@ class _ErrorScenariosExampleState extends State<ErrorScenariosExample> {
               ],
             ),
           ),
-          
+
           const Divider(height: 1),
-          
+
           // Log output
           Container(
             height: 200,
